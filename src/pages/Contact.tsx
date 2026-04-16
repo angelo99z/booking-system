@@ -33,7 +33,12 @@ export default function Contact() {
     e.preventDefault()
     if (!validate()) return
     setIsSubmitting(true)
-    await new Promise(r => setTimeout(r, 1000))
+    const subject = encodeURIComponent(`[LexBook] ${form.subject}`)
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\n\nMessage:\n${form.message}`
+    )
+    window.location.href = `mailto:info@lexbook.nl?subject=${subject}&body=${body}`
+    await new Promise(r => setTimeout(r, 600))
     setIsSubmitting(false)
     setSubmitted(true)
   }
@@ -188,10 +193,7 @@ export default function Contact() {
                           className="mt-0.5 w-4 h-4 accent-gold-500 flex-shrink-0"
                         />
                         <span className="text-sm text-navy-600 leading-relaxed">
-                          {t('contact.form.gdpr')}{' '}
-                          <a href="#" className="text-gold-600 underline hover:text-gold-700">
-                            {t('contact.form.gdpr.policy')}
-                          </a>.
+                          {t('contact.form.gdpr')}
                           <span className="text-red-500 ml-1">*</span>
                         </span>
                       </label>
@@ -290,9 +292,6 @@ export default function Contact() {
                       Open in Google Maps →
                     </a>
                   </div>
-                  <p className="absolute bottom-2 text-xs text-navy-400 italic">
-                    Replace with Google Maps embed in production
-                  </p>
                 </div>
               </div>
             </div>

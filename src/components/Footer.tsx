@@ -76,32 +76,11 @@ export default function Footer() {
               </li>
             </ul>
 
-            <div className="mt-5 flex gap-3">
-              {[
-                { label: 'LinkedIn', href: '#', icon: 'M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 100-4 2 2 0 000 4z' },
-                { label: 'Twitter', href: '#', icon: 'M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z' },
-              ].map(social => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-8 h-8 bg-navy-800 hover:bg-navy-700 rounded-md flex items-center justify-center transition-colors"
-                >
-                  <svg className="w-4 h-4 text-navy-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={social.icon} />
-                  </svg>
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
-        <div className="border-t border-navy-800 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navy-500">
+        <div className="border-t border-navy-800 mt-10 pt-8 text-xs text-navy-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} LexBook B.V. {t('footer.rights')}</p>
-          <div className="flex items-center gap-4">
-            <Link to="#" className="hover:text-navy-300 transition-colors">{t('footer.privacy')}</Link>
-            <Link to="#" className="hover:text-navy-300 transition-colors">{t('footer.terms')}</Link>
-          </div>
         </div>
       </div>
     </footer>
